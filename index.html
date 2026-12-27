@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>Perpetual Market Watch</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div>
+          <p class="eyebrow">BYBIT · LINEAR PERPETUALS</p>
+          <h1>Market watch</h1>
+          <p class="intro">A rule-based trend and pullback scanner with a historical test for possible 3–5 hour setups.</p>
+        </div>
+        <button id="scan-button" class="primary">Scan markets</button>
+      </header>
+
+      <section class="notice" aria-label="Important information">
+        <strong>Practice tool, not financial advice.</strong>
+        Signals can be wrong. This page does not place orders, use leverage, or guarantee profit.
+        Stop and target estimates exclude your trading fees and funding.
+      </section>
+
+      <section class="status-card" aria-live="polite">
+        <div class="status-row">
+          <span id="status-title">Ready to scan</span>
+          <span id="status-time"></span>
+        </div>
+        <p id="status-detail">Scan uses public Bybit market data. No account or API key is needed.</p>
+        <progress id="progress" max="1" value="0" hidden></progress>
+      </section>
+
+      <section class="guide">
+        <h2>How a setup is selected</h2>
+        <p>Hourly trend must agree with a 15-minute pullback-and-recovery signal. The stop is based on recent volatility; the target is set at 1.5× the stop distance. Otherwise, the result is <b>no setup</b>.</p>
+      </section>
+
+      <section class="backtest">
+        <div class="results-heading">
+          <h2>Historical check</h2>
+          <label class="fee-input">Fee per order (%)
+            <input id="fee-percent" type="number" min="0" max="2" step="0.005" value="0.055">
+          </label>
+        </div>
+        <p id="backtest-result" class="empty">The latest 30% of available candles will be tested. At least 100 completed trades are needed even for a preliminary score.</p>
+        <p class="test-note">The test uses the recent 30% of candles for the 20 most actively traded markets, with earlier candles for indicator warmup. A win means a profitable exit after the entered fee estimate, within at most 5 hours. If stop and target fall inside the same 15-minute candle, it assumes the stop was hit first. Funding and real slippage are not included. A historical score is not a promise of future results.</p>
+      </section>
+
+      <section class="results">
+        <div class="results-heading">
+          <h2>Possible setups · most-active markets</h2>
+          <span id="result-count" class="count">0</span>
+        </div>
+        <p id="empty-state" class="empty">No scan yet. Tap “Scan markets” to check Bybit perpetuals.</p>
+        <div id="results-list" class="results-list"></div>
+        <details id="scan-errors" class="errors" hidden>
+          <summary>Some markets could not be checked</summary>
+          <ul id="error-list"></ul>
+        </details>
+      </section>
+
+      <footer>
+        Public market data from Bybit. Always verify prices and manage risk on your exchange.
+        A displayed setup is not a recommendation to trade.
+      </footer>
+    </main>
+    <script src="strategy.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
